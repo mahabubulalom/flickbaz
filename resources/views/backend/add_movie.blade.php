@@ -20,6 +20,15 @@
                 @enderror
             </div>
 
+            <!-- details -->
+            <div class="mb-4">
+                <label class="block text-gray-700 font-bold mb-2">Details</label>
+                <textarea  id="" cols="30" rows="10" name="details" placeholder="Movie Details Heare" required class="w-full border rounded px-4 py-2 focus:outline-none focus:ring"></textarea>
+                    @error('details')
+                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
             <!-- image -->
             <div class="mb-4">
                 <label class="block text-gray-700 font-bold mb-2">Image</label>

@@ -10,8 +10,10 @@ use PhpParser\Node\Stmt\Return_;
 class HomeController extends Controller
 {
     function home(){
-        $movies = Movie::latest()->get();
+        $latest_movies = Movie::latest()->get();
+        $movies = Movie::latest()->skip(10)->take(9)->get();
         return view('frontend.home.home',[
+            'latest_movies'=> $latest_movies,
             'movies'=> $movies,
 
         ]);

@@ -43,6 +43,7 @@ Route::get('/user/logout',  [HomeController::class, 'logout'])->middleware(['aut
 Route::get('/add/movie', [MovieController::class, 'add_movie'])->middleware(['auth', 'verified'])->name('add.movie');
 Route::post('/movies/store', [MovieController::class, 'store'])->middleware(['auth', 'verified'])->name('movie.store');
 
+Route::get('/movie/show/{slug}', [MovieController::class, 'movie_show'])->name('movie.show');
 Route::post('/movie/view-count', [MovieController::class, 'countView'])->name('movie.countView');
 
 Route::post('/movie/like', [MovieController::class, 'like'])->name('movie.like');

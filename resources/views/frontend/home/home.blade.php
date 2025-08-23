@@ -1,63 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.frontend')
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flickbaz</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-  <script>
-    // Mobile menu toggle
-    document.addEventListener('DOMContentLoaded', () => {
-      const menuToggle = document.getElementById('menu-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
-
-      menuToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-    });
-  </script>
-</head>
-
-<body class="bg-gray-700 text-gray-900">
-  <!-- Navbar -->
-  <nav class="bg-gray-900 text-white px-6 py-4">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      <a href="https://www.profitableratecpm.com/k5rpsnj1x?key=ae06657156487975470ad07177d9b7a7" class="text-2xl font-bold">FlickBaz</a>
-
-      <!-- Mobile menu button -->
-      <div class="md:hidden">
-        <button id="menu-toggle" class="focus:outline-none">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Desktop Menu -->
-      <ul class="hidden md:flex space-x-6 text-sm font-medium">
-        <li><a href="https://www.profitableratecpm.com/fmz35h3f8?key=97f5a9b6a3cfc7a1d176f4e0a66f2754" class="hover:text-yellow-400">Home</a></li>
-        <li><a href="https://www.profitableratecpm.com/niw75w49?key=bfa40c0054acfb5cbb92b880ebb57b08" class="hover:text-yellow-400">Movies</a></li>
-        <li><a href="https://www.profitableratecpm.com/s8zpya953?key=7f93c9e0704a4b5e94f2c52fd17ff16a" class="hover:text-yellow-400">Flim</a></li>
-        <li><a href="https://www.profitableratecpm.com/n2nydzuv4?key=a02606b9e8657e04f0e3b371f36b619d" class="hover:text-yellow-400">Adult</a></li>
-        <li><a href="https://www.profitableratecpm.com/g63psw8vpa?key=056f17bbbb251ddf70859e7952ecdb75" class="hover:text-yellow-400">About</a></li>
-        <li><a href="https://www.profitableratecpm.com/k5rpsnj1x?key=ae06657156487975470ad07177d9b7a7" class="hover:text-yellow-400">Contact</a></li>
-      </ul>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="md:hidden hidden mt-2 px-4">
-      <ul class="space-y-2 text-sm font-medium">
-        <li><a href="https://www.profitableratecpm.com/fmz35h3f8?key=97f5a9b6a3cfc7a1d176f4e0a66f2754" class="block py-2 hover:text-yellow-400">Home</a></li>
-        <li><a href="https://www.profitableratecpm.com/niw75w49?key=bfa40c0054acfb5cbb92b880ebb57b08" class="block py-2 hover:text-yellow-400">Movies</a></li>
-        <li><a href="https://www.profitableratecpm.com/s8zpya953?key=7f93c9e0704a4b5e94f2c52fd17ff16a" class="block py-2 hover:text-yellow-400">Flim</a></li>
-        <li><a href="https://www.profitableratecpm.com/n2nydzuv4?key=a02606b9e8657e04f0e3b371f36b619d" class="block py-2 hover:text-yellow-400">Adult</a></li>
-        <li><a href="https://www.profitableratecpm.com/g63psw8vpa?key=056f17bbbb251ddf70859e7952ecdb75" class="block py-2 hover:text-yellow-400">About</a></li>
-        <li><a href="https://www.profitableratecpm.com/k5rpsnj1x?key=ae06657156487975470ad07177d9b7a7" class="block py-2 hover:text-yellow-400">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+@section('content')
 
   <!-- Top Banner Section -->
   <section class=" py-4 px-4">
@@ -67,6 +10,9 @@
       </div>
     </div>
   </section>
+
+
+
 
   <!-- Hero Banner Section -->
   <section class="bg-gray-800 text-white py-16 px-6">
@@ -96,6 +42,44 @@
       </div>
     </div>
   </section>
+
+
+
+  <!-- Movie Section -->
+<section class="bg-gray-700 py-10">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl font-bold text-white mb-6">Latest Movies</h2>
+
+    <!-- Slider -->
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+
+        <!-- Movie Card -->
+        @foreach($latest_movies->take(10) as $latest_movies)
+            <div class="swiper-slide">
+                <a href="{{ url('/movie/show', $latest_movies->slug) }}">
+                <div class="relative h-[450px] w-[300px] overflow-hidden rounded-2xl shadow-lg">
+                    <img src="{{ asset('uploads/thambnail') }}/{{ $latest_movies->image }}" alt="Movie Poster" class="h-full w-full object-cover">
+                    <div class="absolute bottom-0 left-0 w-full bg-black bg-opacity-70 text-white text-lg font-semibold p-3">
+                    {{ Str::limit(strip_tags($latest_movies->title), 25) }}
+                    </div>
+                </div>
+                </a>
+            </div>
+        @endforeach
+
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+
+
 
   <!-- Latest Movies & Sidebar Ad -->
   <section class="py-10 px-6">
@@ -142,7 +126,7 @@
                 <div class="bg-white shadow rounded overflow-hidden movie-card" data-id="{{ $movie->id }}">
                     <img src="{{ asset('uploads/thambnail') }}/{{ $movie->image }}" alt="Movie" class="w-full h-48 object-cover">
                     <div class="p-4">
-                        <h3 class="text-lg font-bold mb-2">{{ $movie->title }}</h3>
+                        <h3 class="text-lg font-bold mb-2"> {{ Str::limit(strip_tags($movie->title), 25) }}</h3>
                         <div class="flex items-center space-x-4 text-sm text-gray-600">
                             <span class="flex items-center space-x-1">
                                 <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" stroke-width="2"
@@ -266,59 +250,4 @@
 
 
 
-  <footer class="bg-gray-900 text-gray-200 py-10">
-    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-
-        <!-- Logo & About -->
-        <div>
-        <a href="https://www.profitableratecpm.com/k5rpsnj1x?key=ae06657156487975470ad07177d9b7a7" class="text-xl font-bold text-white mb-3">FlickBaz</a>
-        <p class="text-sm">Discover and stream your favorite movies with ease. Stay updated with the latest releases.</p>
-        </div>
-
-        <!-- Quick Links -->
-        <div>
-        <h3 class="text-lg font-semibold text-white mb-3">Quick Links</h3>
-        <ul class="space-y-2 text-sm">
-            <li><a href="https://www.profitableratecpm.com/k5rpsnj1x?key=ae06657156487975470ad07177d9b7a7" class="hover:text-yellow-400">Home</a></li>
-            <li><a href="https://www.profitableratecpm.com/g63psw8vpa?key=056f17bbbb251ddf70859e7952ecdb75" class="hover:text-yellow-400">Movies</a></li>
-            <li><a href="https://www.profitableratecpm.com/n2nydzuv4?key=a02606b9e8657e04f0e3b371f36b619d" class="hover:text-yellow-400">Contact</a></li>
-            <li><a href="https://www.profitableratecpm.com/s8zpya953?key=7f93c9e0704a4b5e94f2c52fd17ff16a" class="hover:text-yellow-400">About</a></li>
-            <li><a href="https://www.profitableratecpm.com/niw75w49?key=bfa40c0054acfb5cbb92b880ebb57b08" class="hover:text-yellow-400">Fiml</a></li>
-            <li><a href="https://www.profitableratecpm.com/fmz35h3f8?key=97f5a9b6a3cfc7a1d176f4e0a66f2754" class="hover:text-yellow-400">Adult</a></li>
-        </ul>
-        </div>
-
-        <!-- Categories -->
-        <div>
-        <h3 class="text-lg font-semibold text-white mb-3">Categories</h3>
-        <ul class="space-y-2 text-sm">
-            <li><a href="https://www.profitableratecpm.com/k5rpsnj1x?key=ae06657156487975470ad07177d9b7a7" class="hover:text-yellow-400">Action</a></li>
-            <li><a href="https://www.profitableratecpm.com/g63psw8vpa?key=056f17bbbb251ddf70859e7952ecdb75" class="hover:text-yellow-400">Drama</a></li>
-            <li><a href="https://www.profitableratecpm.com/n2nydzuv4?key=a02606b9e8657e04f0e3b371f36b619d" class="hover:text-yellow-400">Comedy</a></li>
-            <li><a href="https://www.profitableratecpm.com/s8zpya953?key=7f93c9e0704a4b5e94f2c52fd17ff16a" class="hover:text-yellow-400">Horror</a></li>
-            <li><a href="https://www.profitableratecpm.com/niw75w49?key=bfa40c0054acfb5cbb92b880ebb57b08" class="hover:text-yellow-400">Adult</a></li>
-            <li><a href="https://www.profitableratecpm.com/fmz35h3f8?key=97f5a9b6a3cfc7a1d176f4e0a66f2754" class="hover:text-yellow-400">Models</a></li>
-        </ul>
-        </div>
-
-        <!-- Social Media -->
-        <div>
-        <h3 class="text-lg font-semibold text-white mb-3">Follow Us</h3>
-        <div class="flex space-x-4">
-            <a href="https://www.profitableratecpm.com/fmz35h3f8?key=97f5a9b6a3cfc7a1d176f4e0a66f2754" class="hover:text-yellow-400">Facebook</a>
-            <a href="https://www.profitableratecpm.com/niw75w49?key=bfa40c0054acfb5cbb92b880ebb57b08" class="hover:text-yellow-400">YouTube</a>
-            <a href="https://www.profitableratecpm.com/s8zpya953?key=7f93c9e0704a4b5e94f2c52fd17ff16a" class="hover:text-yellow-400">Instagram</a>
-        </div>
-        </div>
-    </div>
-
-    <!-- Copyright -->
-    <div class="mt-10 border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
-        &copy; {{ date('Y') }} FlickBaz. All rights reserved.
-    </div>
-    </footer>
-
-
-</body>
-
-</html>
+    @endsection

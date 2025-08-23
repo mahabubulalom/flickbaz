@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('movies', function (Blueprint $table) {
         $table->id();
         $table->string('title');
+        $table->text('details');
         $table->string('image');
         $table->string('movie_link');
+        $table->string('slug')->unique();
         $table->integer('views')->default(0);
         $table->integer('likes')->default(0);
         $table->integer('dislikes')->default(0);

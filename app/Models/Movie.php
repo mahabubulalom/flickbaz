@@ -8,6 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Movie extends Model
 {
     use HasFactory;
-    protected $fillable = ['title', 'image', 'movie_link'];
+    protected $fillable = ['title', 'details', 'slug', 'image', 'movie_link'];
 
 }

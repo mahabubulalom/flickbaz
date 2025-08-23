@@ -10,6 +10,20 @@ use Illuminate\Support\Str;
 
 class MovieController extends Controller
 {
+    function movie_show($slug){
+        $movie = Movie::where('slug', $slug)->get();
+        $movie_id = $movie->first()->id;
+        $movie_info = movie::find($movie_id);
+
+        $latest_movie = Movie::where('id', '!=', $movie_info->id)->latest()->get();
+
+
+        return view('frontend.home.show',[
+            'movie_info' => $movie_info,
+            'latest_movie' => $latest_movie,
+        ]);
+    }
+
     function add_movie(){
         return view('backend.add_movie');
     }
@@ -19,6 +33,7 @@ class MovieController extends Controller
     {
         $request->validate([
             'title' => 'required',
+            'details' => 'required',
             'image' => 'required|image',
             'movie_link' => 'required|url',
         ]);
@@ -41,12 +56,14 @@ class MovieController extends Controller
 
 
         $img->save(public_path('uploads/thambnail/' . $file_name));
-
+        $slug = Str::slug($request->title) . '-' . random_int(10000000, 999999999);
 
 
         // Insert into DB
         Movie::create([
             'title' => $request->title,
+            'details' => $request->details,
+            'slug' => $slug,
             'image' => $file_name,
             'movie_link' => $request->movie_link,
             // নিচেরগুলো ডিফল্টভাবে 0 হয়ে যাবে

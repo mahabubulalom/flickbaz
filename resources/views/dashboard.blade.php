@@ -7,6 +7,7 @@
     <title>admin</title>
     <!-- tag Select2 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="shortcut icon" href="https://i.postimg.cc/FsCBZy4z/Chat-GPT-Image-Aug-11-2025-01-21-15-AM.png" />
 
 
     <script src="https://cdn.tailwindcss.com"></script>
